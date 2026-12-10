@@ -1,12 +1,11 @@
-/** Ein Raum im Haus. Jeder Raum hat genau eine eigene Heizung. */
 public class Raum {
 
-    private final String name;
-    private final Heizung heizung;
+    private String name;
+    private Heizung heizung;
 
-    public Raum(String name, int startTemperatur) {
+    public Raum(String name, int temperatur) {
         this.name = name;
-        this.heizung = new Heizung(startTemperatur);
+        this.heizung = new Heizung(temperatur);
     }
 
     public String getName() {
@@ -17,7 +16,7 @@ public class Raum {
         return heizung.getTemperatur();
     }
 
-    /** Der Raum leitet die Aenderung an seine Heizung weiter. */
+    // Der Raum ruft die Heizung auf und gibt die neue Temperatur mit
     public void setTemperatur(int temperatur) {
         heizung.setTemperatur(temperatur);
     }
