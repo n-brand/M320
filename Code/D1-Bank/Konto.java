@@ -1,6 +1,5 @@
 public class Konto {
 
-    // private: von aussen nicht direkt veraenderbar (Datenkapselung)
     private String inhaber;
     private double saldo;
 
