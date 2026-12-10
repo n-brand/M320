@@ -1,30 +1,29 @@
 public class Main {
 
     public static void main(String[] args) {
-        // Objekte erzeugen
-        Bank bank = new Bank("Beispielbank");
-        Konto anna = new Konto("Anna", 500.0);
-        Konto ben = new Konto("Ben", 120.0);
+        Bank bank = new Bank("UBS");
+        Konto marlenKonto = new Konto("Marlen", 500.0);
+        Konto nicolasKonto = new Konto("Nicolas", 120.0);
 
         System.out.println(bank.getName());
-        System.out.println("Anna: " + anna.getSaldo());
-        System.out.println("Ben: " + ben.getSaldo());
+        System.out.println("Marlen: " + marlenKonto.getSaldo());
+        System.out.println("Nicolas: " + nicolasKonto.getSaldo());
 
         // Der Zustand (saldo) aendert sich
-        anna.einzahlen(100.0);
-        System.out.println("Anna nach Einzahlung: " + anna.getSaldo());
+        marlenKonto.einzahlen(100.0);
+        System.out.println("Marlen nach Einzahlung: " + marlenKonto.getSaldo());
 
         // Objekte kommunizieren: die Bank ruft beide Konten auf und gibt den Betrag mit
-        bank.ueberweisen(anna, ben, 200.0);
-        System.out.println("Anna nach Ueberweisung: " + anna.getSaldo());
-        System.out.println("Ben nach Ueberweisung: " + ben.getSaldo());
+        bank.ueberweisen(marlenKonto, nicolasKonto, 200.0);
+        System.out.println("Marlen nach Ueberweisung: " + marlenKonto.getSaldo());
+        System.out.println("Nicolas nach Ueberweisung: " + nicolasKonto.getSaldo());
 
-        // anna.saldo = 1000000;  geht nicht, saldo ist private
+        // marlenKonto.saldo = 1000000;  geht nicht, saldo ist private
 
         // double ist ein primitiver Datentyp, Konto und String sind komplexe Datentypen
         double betrag = 50.0;
-        String name = anna.getInhaber();
+        String name = marlenKonto.getInhaber();
         System.out.println(name + " zahlt " + betrag + " ein");
-        anna.einzahlen(betrag);
+        marlenKonto.einzahlen(betrag);
     }
 }
