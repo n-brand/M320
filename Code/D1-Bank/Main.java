@@ -2,23 +2,23 @@ public class Main {
 
     public static void main(String[] args) {
         Bank bank = new Bank("UBS");
-        Konto marlenKonto = new Konto("Marlen", 500.0);
-        Konto nicolasKonto = new Konto("Nicolas", 120.0);
+        Account marlenAccount = new Account("Marlen", 500.0);
+        Account nicolasAccount = new Account("Nicolas", 120.0);
 
         System.out.println(bank.getName());
-        System.out.println("Marlen: " + marlenKonto.getSaldo());
-        System.out.println("Nicolas: " + nicolasKonto.getSaldo());
+        System.out.println("Marlen: " + marlenAccount.getBalance());
+        System.out.println("Nicolas: " + nicolasAccount.getBalance());
 
-        marlenKonto.einzahlen(100.0);
-        System.out.println("Marlen nach Einzahlung: " + marlenKonto.getSaldo());
+        marlenAccount.deposit(100.0);
+        System.out.println("Marlen after deposit: " + marlenAccount.getBalance());
 
-        bank.ueberweisen(marlenKonto, nicolasKonto, 200.0);
-        System.out.println("Marlen nach Ueberweisung: " + marlenKonto.getSaldo());
-        System.out.println("Nicolas nach Ueberweisung: " + nicolasKonto.getSaldo());
+        bank.transfer(marlenAccount, nicolasAccount, 200.0);
+        System.out.println("Marlen after transfer: " + marlenAccount.getBalance());
+        System.out.println("Nicolas after transfer: " + nicolasAccount.getBalance());
 
-        double betrag = 50.0;
-        String name = marlenKonto.getInhaber();
-        System.out.println(name + " zahlt " + betrag + " ein");
-        marlenKonto.einzahlen(betrag);
+        double amount = 50.0;
+        String name = marlenAccount.getOwner();
+        System.out.println(name + " deposits " + amount);
+        marlenAccount.deposit(amount);
     }
 }

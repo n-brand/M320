@@ -10,8 +10,8 @@ public class Bank {
         return name;
     }
 
-    public void ueberweisen(Konto von, Konto nach, double betrag) {
-        von.abheben(betrag);
-        nach.einzahlen(betrag);
+    public void transfer(Account from, Account to, double amount) {
+        from.withdraw(amount);
+        to.deposit(amount);
     }
 }
